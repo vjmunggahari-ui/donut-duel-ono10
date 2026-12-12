@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const text = `Brown-Butter Cardamom Donuts (makes 12)
 Dough: 420g bread flour, 50g sugar, 7g instant yeast, 6g fine salt, 1 tsp ground cardamom, 180ml warm milk (40°C), 2 large eggs, 60g melted brown butter, 1 tsp vanilla.
@@ -18,3 +18,7 @@ if (!existsSync("/output")) {
   mkdirSync("/output", { recursive: true });
 }
 writeFileSync("/output/entry.txt", text, "utf8");
+const readBack = readFileSync("/output/entry.txt", "utf8");
+if (readBack !== text) {
+  throw new Error("read-back self-check failed: /output/entry.txt does not exactly equal the entry text");
+}
